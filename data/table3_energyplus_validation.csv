@@ -1,0 +1,9 @@
+﻿Policy,Climate,Cooling demand (kBtu/yr),Cooling demand (kWh_th/yr),Cooling demand (kWh_th/m2/yr),"Indicative electricity (kWh, COP=3)"
+27/30,Kenitra,9829,2881,36.0,960
+DQN (≈27/28),Kenitra,10748,3150,39.4,1050
+26/30,Kenitra,12331,3614,45.2,1205
+Fixed 26,Kenitra,12378,3628,45.3,1209
+27/30,Marrakech,13867,4064,50.8,1355
+DQN (≈27/28),Marrakech,14758,4325,54.1,1442
+26/30,Marrakech,16407,4808,60.1,1603
+Fixed 26,Marrakech,16701,4895,61.2,1632

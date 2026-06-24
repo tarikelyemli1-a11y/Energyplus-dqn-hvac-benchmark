@@ -1,0 +1,127 @@
+{
+  "repository": "energyplus-dqn-hvac-benchmark",
+  "manuscript": "Auditing Reinforcement-Learning HVAC Benchmarks: When Reward Improvement Does Not Reflect Real Thermal Control",
+  "version_note": "Updated manifest for the reframed audit-and-validation manuscript.",
+  "root_files": [
+    {
+      "file": "README.md",
+      "purpose": "Repository overview, instructions, and interpretation notes."
+    },
+    {
+      "file": "requirements.txt",
+      "purpose": "Python dependencies for reproduction scripts."
+    },
+    {
+      "file": "data_dictionary.md",
+      "purpose": "Definitions of variables, units, and interpretation notes."
+    },
+    {
+      "file": "MANIFEST.json",
+      "purpose": "Machine-readable inventory of expected repository contents."
+    }
+  ],
+  "data": [
+    {
+      "file": "data/processed/00_canonical_energyplus_hourly.csv",
+      "purpose": "Processed hourly EnergyPlus outputs used for calibration and audit windows."
+    },
+    {
+      "file": "data/processed/01_selected_periods.csv",
+      "purpose": "Calibration, holdout, and evaluation-window definitions."
+    }
+  ],
+  "results_tables": [
+    {
+      "file": "results/tables/table2_closed_loop_audit.csv",
+      "manuscript_item": "Table 2",
+      "purpose": "Closed-loop policy-influence audit summary."
+    },
+    {
+      "file": "results/tables/table3_energyplus_validation.csv",
+      "manuscript_item": "Table 3",
+      "purpose": "EnergyPlus/OpenStudio annual cooling validation for four policies and two climates."
+    },
+    {
+      "file": "results/tables/table4_proxy_vs_physical_ranking.csv",
+      "manuscript_item": "Table 4",
+      "purpose": "Proxy reward ranking versus EnergyPlus physical cooling ranking."
+    }
+  ],
+  "main_figures": [
+    {
+      "file": "figures/figure1_workflow.png",
+      "manuscript_item": "Figure 1"
+    },
+    {
+      "file": "figures/figure2_openstudio_geometry.jpg",
+      "manuscript_item": "Figure 2"
+    },
+    {
+      "file": "figures/figure3_temperature_comparison.png",
+      "manuscript_item": "Figure 3"
+    },
+    {
+      "file": "figures/figure4_energyplus_cooling_demand.png",
+      "manuscript_item": "Figure 4"
+    }
+  ],
+  "source_code": [
+    {
+      "file": "src/simplified_environment.py"
+    },
+    {
+      "file": "src/reward_v3.py"
+    },
+    {
+      "file": "src/rule_based_policies.py"
+    },
+    {
+      "file": "src/dqn_agent.py"
+    },
+    {
+      "file": "src/closed_loop_audit.py"
+    }
+  ],
+  "scripts": [
+    {
+      "file": "scripts/check_repository_contents.py"
+    },
+    {
+      "file": "scripts/train_dqn_v3.py"
+    },
+    {
+      "file": "scripts/run_r11_action_distribution.py"
+    },
+    {
+      "file": "scripts/01_run_closed_loop_audit.py",
+      "manuscript_item": "Table 2"
+    },
+    {
+      "file": "scripts/02_compute_proxy_rewards.py",
+      "manuscript_item": "Table 4"
+    },
+    {
+      "file": "scripts/03_build_tables.py",
+      "manuscript_item": "Table 3 and Figure 4"
+    }
+  ],
+  "supplementary": [
+    {
+      "folder": "figures/supplementary_removed_figures/",
+      "purpose": "Supplementary figures removed from the main manuscript for length reasons."
+    },
+    {
+      "folder": "results/raw_archives/",
+      "purpose": "Optional archived raw outputs retained for transparency."
+    },
+    {
+      "folder": "results/extracted_archives/",
+      "purpose": "Optional extracted outputs from calibration, audit, and sensitivity analyses."
+    }
+  ],
+  "interpretation_notes": [
+    "The benchmark energy proxy is not kWh and must not be interpreted as physical energy savings.",
+    "EnergyPlus/OpenStudio cooling values are thermal cooling demand under Ideal Air Loads.",
+    "The DQN EnergyPlus/OpenStudio case is represented by the learned policy mean setpoint profile, approximately 27/28 °C, not by an exact hourly replay."
+  ]
+}

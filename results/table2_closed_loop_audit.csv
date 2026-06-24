@@ -1,0 +1,5 @@
+﻿Controller,Available authority (h),Realised effect (h),Cooling activations,Authority-use ratio
+DQN (mean),209,0,0,0.000
+Optimised RBC 27/30,209,0,0,0.000
+Occupancy rule 26/30,209,0,0,0.000
+Fixed 26,209,0,0,0.000
