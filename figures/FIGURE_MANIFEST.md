@@ -1,22 +1,14 @@
 # Figure file manifest
 
-## Main figures
-- figures/figure1_workflow.png
-- figures/figure2_openstudio_geometry.jpg
-- figures/figure3_temperature_comparison.png
-- figures/figure4_energyplus_cooling_demand.png
+## Main manuscript figures
+
+- `figures/figure1_workflow.png`
+- `figures/figure2_openstudio_geometry.png`
+- `figures/figure3_temperature_comparison.png`
+- `figures/figure4_energyplus_cooling_demand.png`
+
+These files were extracted from the revised manuscript PDF so that the repository and submitted article contain the same rendered figures.
 
 ## Supplementary figures
-- figures/supplementary_removed_figures/supp_alpha_calibration_curve.png
-- figures/supplementary_removed_figures/supp_energyplus_vs_simplified_concept.png
-- figures/supplementary_removed_figures/supp_available_vs_used_thermal_authority.jpg
-- figures/supplementary_removed_figures/supp_reward_decomposition.jpg
-- figures/supplementary_removed_figures/supp_dqn_learning_curves.jpg
-- figures/supplementary_removed_figures/supp_dqn_global_action_distribution.png
-- figures/supplementary_removed_figures/supp_dqn_action_distribution_by_occupancy.png
-- figures/supplementary_removed_figures/supp_dqn_switching_rate_by_period.png
-- figures/supplementary_removed_figures/supp_dqn_action_distribution_by_outdoor_temperature.png
-- figures/supplementary_removed_figures/supp_dqn_action_distribution_by_occupancy_alt.png
 
-## Missing source files during packaging
-- None
+The `figures/supplementary_removed_figures/` directory contains calibration, learning-curve, action-distribution, thermal-authority, and reward-decomposition diagnostics removed from the main article for length reasons.

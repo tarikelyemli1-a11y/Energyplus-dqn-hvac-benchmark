@@ -1,15 +1,15 @@
-# EnergyPlus-informed RL-HVAC benchmark audit
+# Environmental performance assessment of intelligent cooling control benchmarks in Moroccan residential buildings
 
-This repository contains the processed data, source code, reproduction scripts, figures, and supplementary material associated with the manuscript:
+This repository contains the processed data, source code, reproduction scripts, tables, and figures associated with the revised manuscript submitted to the *Journal of Ecological Engineering*.
 
-**Auditing Reinforcement-Learning HVAC Benchmarks: When Reward Improvement Does Not Reflect Real Thermal Control**
+The deposited material supports the main results reported in the manuscript:
 
-The repository supports reproduction and verification of the main quantitative results reported in the manuscript:
+- Table 2: closed-loop policy-influence audit over five evaluation windows;
+- Table 3: annual EnergyPlus thermal cooling demand for four thermostat schedules and two Moroccan climates;
+- Table 4: within-benchmark proxy ranking versus simulated cooling-demand ranking;
+- Figures 1-4 and supplementary diagnostic figures.
 
-- Table 2: closed-loop authority/effect audit;
-- Table 3: EnergyPlus/OpenStudio annual cooling validation;
-- Table 4: proxy-based ranking versus physical cooling-energy ranking;
-- Figure 4: annual cooling demand under the Kenitra and Marrakech climates.
+The published numerical results are treated as fixed reference values. The scripts verify their consistency and reproducibility; they do not redefine the reported experiment.
 
 ## Repository structure
 
@@ -18,38 +18,24 @@ energyplus-dqn-hvac-benchmark/
 ├── data/
 │   └── processed/
 │       ├── 00_canonical_energyplus_hourly.csv
-│       └── 01_selected_periods.csv
-│
+│       ├── 01_selected_periods.csv
+│       └── 02_dqn_actions_enriched.csv
 ├── results/
 │   ├── tables/
+│   │   ├── table1_thermal_context.csv
 │   │   ├── table2_closed_loop_audit.csv
-│   │   ├── table3_energyplus_validation.csv
-│   │   └── table4_proxy_vs_physical_ranking.csv
+│   │   ├── table2_authority_by_window.csv
+│   │   ├── table3_energyplus_simulation.csv
+│   │   └── table4_proxy_vs_simulated_ranking.csv
 │   └── figures/
-│       └── figure4_energyplus_cooling.png
-│
 ├── figures/
 │   ├── figure1_workflow.png
-│   ├── figure2_openstudio_geometry.jpg
+│   ├── figure2_openstudio_geometry.png
 │   ├── figure3_temperature_comparison.png
 │   ├── figure4_energyplus_cooling_demand.png
 │   └── supplementary_removed_figures/
-│
 ├── scripts/
-│   ├── check_repository_contents.py
-│   ├── train_dqn_v3.py
-│   ├── run_r11_action_distribution.py
-│   ├── 01_run_closed_loop_audit.py
-│   ├── 02_compute_proxy_rewards.py
-│   └── 03_build_tables.py
-│
 ├── src/
-│   ├── closed_loop_audit.py
-│   ├── dqn_agent.py
-│   ├── reward_v3.py
-│   ├── rule_based_policies.py
-│   └── simplified_environment.py
-│
 ├── README.md
 ├── requirements.txt
 ├── data_dictionary.md
@@ -62,32 +48,40 @@ energyplus-dqn-hvac-benchmark/
 pip install -r requirements.txt
 ```
 
-## Reproducing the main results
+## Reproducing the main checks
 
-Run the following scripts from the repository root:
+Run the scripts from the repository root:
 
 ```bash
 python scripts/01_run_closed_loop_audit.py
 python scripts/02_compute_proxy_rewards.py
 python scripts/03_build_tables.py
+python scripts/check_repository_contents.py
 ```
 
-These scripts are verification scripts. They recompute or verify the values supported by the deposited data, check them against the published tables, and fail loudly if a mismatch is detected.
+`01_run_closed_loop_audit.py` reconstructs the 71 evaluable transitions in each of the five 72-state windows. It reproduces 209 available-authority hours, including 41 h from the independent stress-test window, and reports the three seed-specific DQN action sequences separately from the DQN-derived mean setpoint rule.
 
-## What each reproduction script does
+`02_compute_proxy_rewards.py` verifies the within-benchmark proxy ordering reported in Table 4.
 
-- `01_run_closed_loop_audit.py` verifies the closed-loop authority/effect audit and Table 2.
-- `02_compute_proxy_rewards.py` verifies the within-benchmark proxy ranking and Table 4.
-- `03_build_tables.py` verifies Table 3 conversions, confirms the physical ranking, and regenerates Figure 4.
+`03_build_tables.py` verifies the annual EnergyPlus conversions, reductions, and cooling-demand ranking reported in Table 3 and regenerates the plotting data for Figure 4.
 
-## Notes on interpretation
+`run_r11_action_distribution.py` reconstructs the deposited DQN action-distribution, hourly-mean-setpoint, and switching summaries from the seed-specific action file.
 
-The benchmark reward contains a designed setpoint-dependent energy proxy. This proxy has no physical unit, is not calibrated against EnergyPlus electricity consumption, and must not be interpreted as kWh savings.
+## Interpretation
 
-The EnergyPlus/OpenStudio physical-validation case for the DQN uses the learned policy's mean occupied/unoccupied setpoint profile, approximately 27/28 °C. It should be interpreted as a physical consistency check of the learned policy's mean behaviour, not as a full hourly replay of the trained controller.
+The benchmark energy term is a designed proxy with no physical unit. It is not calibrated against EnergyPlus cooling load, measured HVAC electricity, compressor power, or equipment-level energy use and must not be interpreted as kWh.
 
-Supplementary figures and tables removed from the main manuscript for length reasons are provided in the repository for transparency and reproducibility.
+The three trained DQN policies correspond to random seeds 0-2. Their actual hourly action sequences are evaluated separately in the closed-loop audit. The `DQN-derived mean setpoint rule (27/28 °C)` is an occupancy-conditioned approximation built from the setpoints selected by those policies. In EnergyPlus, the corresponding `DQN-derived mean setpoint schedule (27/28 °C)` is a prescribed two-level thermostat schedule. It is not an exact hourly replay of any trained DQN policy.
 
-## Data availability
+EnergyPlus results report annual zone cooling thermal load supplied by the Ideal Loads Air System. Values in `kWh_th` are thermal demand. Values in `kWh_el` are indicative post-processed estimates using a uniform seasonal COP of 3.0; this common conversion does not affect the schedule ranking.
 
-Processed EnergyPlus hourly outputs, calibration and evaluation windows, source-code files, rule-based controller scripts, closed-loop audit outputs, EnergyPlus/OpenStudio physical-validation results, DQN hyperparameters, training curves, action-distribution analyses, and reward-weight sensitivity analyses are included in this repository or in the documented supplementary folders.
+The EnergyPlus stage is a simulation-based assessment. It is not described as physical validation. The comparison is comfort-constrained at the prescribed occupied-setpoint level and does not establish equivalence of operative temperature, PMV, PPD, or occupant-experienced comfort.
+
+## Weather files
+
+The annual simulations used the following unmodified TMYx EPW files from Climate.OneBuilding.org, constructed from NCEI ISD and ERA5 data for the 2011-2025 period of record:
+
+- Kenitra: `MAR_RK_Kenitra.AP-Port.Lyautey.601200_TMYx.2011-2025.epw`;
+- Marrakech: `MAR_MS_Marrakesh-Menara.AP.602300_TMYx.2011-2025.epw`.
+
+Full EnergyPlus/OpenStudio model files are available from the corresponding author upon reasonable request.

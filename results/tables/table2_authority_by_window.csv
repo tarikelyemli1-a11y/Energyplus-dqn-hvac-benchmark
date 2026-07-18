@@ -1,0 +1,6 @@
+period_label,n_states,n_transitions,available_authority_h
+peak_summer,72,71,42
+warm_shoulder,72,71,42
+early_summer,72,71,42
+late_summer,72,71,42
+high_demand_stress_test,72,71,41

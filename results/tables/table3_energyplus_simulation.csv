@@ -1,0 +1,9 @@
+Thermostat schedule,Climate,Thermal cooling demand (kWh_th/yr),Specific thermal cooling demand (kWh_th/m2·yr),Indicative annual electricity use (kWh_el/yr; COP=3),Reduction vs fixed 26 (%)
+Optimised schedule (27/30 °C),Kenitra,2881,36.0,960,20.5
+DQN-derived mean setpoint schedule (27/28 °C),Kenitra,3150,39.4,1050,13.0
+Occupancy schedule (26/30 °C),Kenitra,3614,45.2,1205,0.2
+Fixed setpoint schedule (26 °C),Kenitra,3628,45.3,1209,0.0
+Optimised schedule (27/30 °C),Marrakech,4064,50.8,1355,17.0
+DQN-derived mean setpoint schedule (27/28 °C),Marrakech,4325,54.1,1442,11.6
+Occupancy schedule (26/30 °C),Marrakech,4808,60.1,1603,1.8
+Fixed setpoint schedule (26 °C),Marrakech,4895,61.2,1632,0.0

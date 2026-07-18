@@ -23,6 +23,11 @@ def optimized_rbc_27_30(occupied: bool, T_out=None, hour=None):
     return 27 if occupied else 30
 
 
+def occupancy_rule_26_30(occupied: bool, T_out=None, hour=None):
+    """Occupancy rule reported in the revised manuscript and Tables 2-4."""
+    return 26 if occupied else 30
+
+
 def smart_tout_heuristic(occupied: bool, T_out: float, hour=None):
     """
     Outdoor-temperature-dependent heuristic for R10.

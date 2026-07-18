@@ -38,7 +38,7 @@ import torch.optim as optim
 # ============================================================
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = ROOT / "data"
+DATA_DIR = ROOT / "data" / "processed"
 RESULTS_DIR = ROOT / "results" / "dqn_v3_training"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 

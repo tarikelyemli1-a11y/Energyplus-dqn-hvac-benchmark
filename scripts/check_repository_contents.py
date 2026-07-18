@@ -1,36 +1,41 @@
-
-"""
-Check repository completeness for R8 reproducibility.
-"""
+"""Validate every file listed in MANIFEST.json without modifying the repository."""
 
 from pathlib import Path
 import json
 
+
 ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = ROOT / "MANIFEST.json"
 
-folders = ["data", "results", "figures", "notebooks", "src", "docs", "scripts"]
 
-print("Repository completeness check\n")
+def listed_paths(manifest: dict):
+    for key in (
+        "data",
+        "results_tables",
+        "action_distribution_outputs",
+        "main_figures",
+        "scripts",
+        "source_code",
+    ):
+        for relative in manifest.get(key, []):
+            yield key, relative
 
-for folder in folders:
-    path = ROOT / folder
-    files = [f for f in path.rglob("*") if f.is_file()] if path.exists() else []
-    print(f"{folder}: {len(files)} file(s)")
-    for f in files[:10]:
-        print("  -", f.relative_to(ROOT))
-    if len(files) > 10:
-        print("  ...")
 
-manifest = []
+def main() -> None:
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    missing = []
+    print("Repository manifest check\n")
+    for category, relative in listed_paths(manifest):
+        path = ROOT / relative
+        state = "PASS" if path.is_file() else "MISSING"
+        print(f"[{state}] {category}: {relative}")
+        if not path.is_file():
+            missing.append(relative)
 
-for f in ROOT.rglob("*"):
-    if f.is_file() and ".git" not in str(f):
-        manifest.append({
-            "file": str(f.relative_to(ROOT)),
-            "size_bytes": f.stat().st_size,
-        })
+    if missing:
+        raise SystemExit(f"\nManifest check failed: {len(missing)} missing file(s).")
+    print("\nAll manifest-listed files are present.")
 
-(ROOT / "MANIFEST.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
-print("\nMANIFEST.json updated.")
-print("Total files:", len(manifest))
+if __name__ == "__main__":
+    main()

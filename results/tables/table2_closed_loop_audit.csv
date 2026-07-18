@@ -1,0 +1,8 @@
+Audit case,Available authority (h),Realised effect (h),Cooling activations,Authority-use ratio
+DQN seed 0 action sequence,209,1,1,0.005
+DQN seed 1 action sequence,209,4,4,0.019
+DQN seed 2 action sequence,209,0,0,0.000
+DQN-derived mean setpoint rule (27/28 °C),209,0,0,0.000
+Optimised rule (27/30 °C),209,0,0,0.000
+Occupancy rule (26/30 °C),209,0,0,0.000
+Fixed setpoint rule (26 °C),209,0,0,0.000

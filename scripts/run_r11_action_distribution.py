@@ -22,6 +22,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 SEARCH_DIRS = [
+    ROOT / "data" / "processed",
     ROOT / "data",
     ROOT / "results",
     ROOT / "results" / "extracted_archives",

@@ -1,0 +1,5 @@
+Setpoint case,Proxy reward (Kenitra),Proxy rank,Simulated cooling Kenitra (kWh_th/m2·yr),Simulated rank
+Optimised 27/30 °C,-2.501,1,36.0,1
+Occupancy 26/30 °C,-3.159,2,45.2,3
+DQN-derived mean approximation (27/28 °C),-4.178,3,39.4,2
+Fixed 26 °C,-9.960,4,45.3,4

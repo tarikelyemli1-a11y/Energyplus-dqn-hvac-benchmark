@@ -1,46 +1,44 @@
 # Data dictionary
 
-This file describes the main variables and files used in the EnergyPlus-informed RL-HVAC benchmark audit.
+## Terminology
+
+- **trained DQN policy**: one state-to-action mapping learned with random seed 0, 1, or 2;
+- **seed-specific DQN action sequence**: hourly setpoints selected by one trained DQN policy over the evaluation windows;
+- **rule**: deterministic setpoint-selection logic evaluated in the simplified benchmark;
+- **schedule**: prescribed thermostat-setpoint sequence used in EnergyPlus;
+- **DQN-derived mean setpoint approximation**: occupancy-conditioned average across the three trained policies, represented as 27 °C when occupied and 28 °C when unoccupied; not an exact hourly replay.
 
 ## Main variables
 
-- `period_label`: label of the calibration, holdout, or evaluation window.
-- `controller`: evaluated controller or policy.
-- `policy`: cooling-setpoint policy name used in EnergyPlus/OpenStudio validation.
-- `seed`: DQN random seed.
-- `step`: hourly step within an evaluation window.
+- `period_label`: calibration, holdout, or stress-test window label.
+- `seed`: DQN random seed (0, 1, or 2).
+- `step`: hourly position within a selected window.
 - `setpoint`: selected cooling setpoint in °C.
-- `occupancy`: binary occupancy state; `1` = occupied, `0` = unoccupied.
-- `T_ref`: EnergyPlus indoor reference temperature used for calibration and comparison.
-- `T_out`: outdoor dry-bulb temperature used by the simplified environment.
-- `outdoor_temperature`: EnergyPlus outdoor dry-bulb temperature, when exported under a descriptive column name.
-- `T_simplified`: indoor temperature predicted by the calibrated lightweight thermal model.
-- `comfort_component`: comfort part of the benchmark reward.
-- `energy_component`: designed setpoint-dependent energy-proxy component; not kWh.
-- `switching_component`: setpoint-switching penalty.
-- `proxy_reward`: mean within-benchmark reward used for proxy-based ranking.
-- `available_authority_hours`: hours where alternative valid actions could change the next thermal state by more than 0.10 °C.
-- `actual_effect_hours`: hours where the selected action produced a realised thermal effect above 0.10 °C.
-- `realised_effect_hours`: same concept as `actual_effect_hours`, used in manuscript tables.
-- `cooling_activations`: simplified cooling-correction activations.
-- `authority_use_ratio`: realised-effect hours divided by available-authority hours.
-- `cooling_demand_kBtu`: annual EnergyPlus/OpenStudio cooling demand in kBtu/year.
-- `cooling_demand_kWh_th`: annual thermal cooling demand converted from kBtu to kWh_th/year.
-- `physical_cooling_kWh_m2`: annual thermal cooling demand in kWh_th/m²/year.
-- `indicative_electricity_kWh_COP3`: indicative electricity estimate obtained by dividing thermal cooling demand by COP = 3.0.
+- `occupancy`: binary occupancy state (`1` occupied; `0` unoccupied).
+- `T_ref`: EnergyPlus indoor reference temperature in °C.
+- `T_out`: outdoor dry-bulb temperature in °C.
+- `T_simplified`: indoor temperature predicted by the simplified model in °C.
+- `available_authority`: indicator that the span of counterfactual next-state temperatures exceeds 0.10 °C.
+- `authority_span_C`: difference between maximum and minimum counterfactual next-state temperatures in °C.
+- `realised_effect`: selected-action cooling correction above 0.10 °C.
+- `cooling_activations`: number of non-zero simplified cooling corrections.
+- `authority-use ratio`: realised-effect hours divided by available-authority hours.
+- `proxy_reward`: mean within-benchmark reward; dimensionless and not an energy quantity.
+- `Thermal cooling demand (kWh_th/yr)`: annual Ideal Loads zone cooling thermal load.
+- `Specific thermal cooling demand (kWh_th/m2·yr)`: annual thermal cooling demand divided by the 80 m2 floor area.
+- `Indicative annual electricity use (kWh_el/yr; COP=3)`: thermal load divided by a uniform COP of 3.0.
 
-## Important interpretation notes
+## Main files
 
-The energy proxy is not calibrated against physical HVAC electricity consumption and must not be interpreted as kWh savings.
+- `data/processed/00_canonical_energyplus_hourly.csv`: processed hourly EnergyPlus variables used for calibration and audit windows.
+- `data/processed/01_selected_periods.csv`: start/end indices and metadata for the calibration, holdout, and stress-test windows.
+- `data/processed/02_dqn_actions_enriched.csv`: actual seed-specific DQN setpoints over the five evaluation windows.
+- `results/tables/table1_thermal_context.csv`: Table 1 heating-plus-cooling thermal context for the initial and occupancy-scheduled Ideal Loads configurations.
+- `results/tables/table2_closed_loop_audit.csv`: seven audit cases reported in manuscript Table 2.
+- `results/tables/table2_authority_by_window.csv`: separate contribution of each evaluation window to the 209 available-authority hours.
+- `results/tables/table3_energyplus_simulation.csv`: annual EnergyPlus cooling results and reductions for both climates.
+- `results/tables/table4_proxy_vs_simulated_ranking.csv`: proxy ranking versus Kenitra simulated cooling-demand ranking; the EnergyPlus ranking is identical for Marrakech.
 
-The EnergyPlus/OpenStudio validation reports thermal cooling demand under Ideal Air Loads. The indicative electrical estimate uses a uniform COP = 3.0 and therefore does not affect policy ranking.
+## Interpretation limits
 
-The DQN physical-validation case uses the learned policy's mean occupied/unoccupied setpoint profile, approximately 27/28 °C. It is a physical consistency check of the mean behaviour, not an exact hourly replay of the trained controller.
-
-## Main data files
-
-- `data/processed/00_canonical_energyplus_hourly.csv`: processed hourly EnergyPlus data used for calibration and audit windows.
-- `data/processed/01_selected_periods.csv`: selected calibration, holdout, and evaluation windows.
-- `results/tables/table2_closed_loop_audit.csv`: published Table 2 audit summary.
-- `results/tables/table3_energyplus_validation.csv`: published Table 3 EnergyPlus/OpenStudio physical-validation results.
-- `results/tables/table4_proxy_vs_physical_ranking.csv`: published Table 4 proxy-based versus physical ranking comparison.
+The energy proxy has no physical unit and is not intended to estimate kWh. EnergyPlus values are simulation outputs, not measured building performance. The 27/28 °C DQN-derived schedule is an approximation of average setpoint behaviour, not an exact replay of a trained DQN policy.
